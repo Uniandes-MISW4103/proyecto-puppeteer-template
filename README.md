@@ -105,6 +105,10 @@ y hace clic en el botón con el que StackBlitz inicia el proyecto. Las pruebas v
 - **Linux ARM64**: Chrome for Testing no tiene versión para esa plataforma; instalen Chromium del
   sistema y definan `PUPPETEER_EXECUTABLE_PATH` (por ejemplo `/usr/bin/chromium`).
 - **Falla el `beforeEach`**: el demo es un sitio externo; verifiquen que carga en el navegador.
+- **No aparece un enlace o un botón de Ghost Admin** (`Waiting for selector … failed`): Puppeteer
+  abre la página en 800×600 y Ghost Admin cambia su diseño en ventanas pequeñas. Definan un tamaño
+  mayor con `page.setViewport({ width: 1280, height: 800 })` o con `defaultViewport` en `launch` de
+  `jest-puppeteer.config.js`.
 - **Advertencia `EBADENGINE`**: están usando una versión de Node.js anterior a la 24.
 
 ## Referencias
