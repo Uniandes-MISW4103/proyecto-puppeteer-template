@@ -47,7 +47,7 @@ Para pasar opciones a Jest ejecuten desde la carpeta del módulo, por ejemplo
 misw-4103-puppeteer/
 ├── .nvmrc
 ├── package.json
-├── abp.cjs                     # lee la configuración de la aplicación bajo pruebas (.env)
+├── abp.cjs                     # lee la configuración de la aplicación bajo pruebas (.env y .env.sesion)
 ├── babel.config.js             # permite usar import/export en las pruebas
 ├── jest.config.js              # preset jest-puppeteer y variables globales
 ├── jest-puppeteer.config.js    # cómo se lanza el navegador
@@ -59,10 +59,10 @@ Las capturas de pantalla quedan en `test-results/` (en el `.gitignore`).
 
 ## Configuración
 
-La URL y el administrador de la aplicación bajo pruebas (ABP) están en el archivo `.env` de la raíz
-del repositorio, el mismo que usa `npm run abp:up` para desplegar Ghost. No los copien en el módulo:
-`abp.cjs` lee ese archivo. `jest.config.js` lo expone a las pruebas como variables globales: `baseUrl` es `ABP_URL` y
-`abp` contiene todas las variables:
+La URL de la aplicación bajo pruebas (ABP) está en el archivo `.env` de la raíz del repositorio, y
+su administrador, en `.env.sesion`, los mismos que usa `npm run abp:up` para desplegar Ghost. No los
+copien en el módulo: `abp.cjs` lee esos archivos. `jest.config.js` lo expone a las pruebas como
+variables globales: `baseUrl` es `ABP_URL` y `abp` contiene todas las variables:
 
 ```javascript
 await page.goto(`${baseUrl}/ghost/`);
@@ -72,11 +72,10 @@ await page.type("#password", abp.ABP_ADMIN_PASSWORD);
 
 Las variables disponibles son `ABP_URL`, `ABP_RC_URL` (la versión de Ghost para regresión visual),
 `ABP_ADMIN_NAME`, `ABP_ADMIN_EMAIL` y `ABP_ADMIN_PASSWORD`. Una variable de entorno con el mismo
-nombre tiene prioridad sobre el `.env`. Fuera de un repositorio del proyecto (sin `.env`) se usan los
-valores por defecto de `abp.cjs`.
-Las llaves propias del equipo (por ejemplo, `DIN_KEY` y `ALE_SEED`, de la generación de datos) van
-en `.env.secrets`, en la raíz del repositorio: no se versiona, y `abp.cjs` lo carga en las variables
-de entorno si existe.
+nombre tiene prioridad sobre esos archivos. Fuera de un repositorio del proyecto (sin `.env` ni
+`.env.sesion`) se usan los valores por defecto de `abp.cjs`. Las llaves propias del equipo (por
+ejemplo, `DIN_KEY` y `ALE_SEED`, de la generación de datos) van en `.env.secrets`, en la raíz del
+repositorio: no se versiona, y `abp.cjs` lo carga en las variables de entorno si existe.
 
 - **`jest.config.js`**: usa el preset `jest-puppeteer`, registra las aserciones de
   `expect-puppeteer` (`toMatchElement`, `toMatchTextContent`, …) y define las variables globales
@@ -89,9 +88,9 @@ de entorno si existe.
 
 `__tests__/tutorial.spec.js` prueba el demo
 [angular-6-registration-login-example](https://angular-6-registration-login-example.stackblitz.io)
-alojado en StackBlitz, no la ABP: muestra cómo usar las credenciales del `.env` sin resolver las
-pruebas del proyecto. Antes de cada prueba abre la página de registro del demo (con su URL completa)
-y hace clic en el botón con el que StackBlitz inicia el proyecto. Las pruebas verifican:
+alojado en StackBlitz, no la ABP: muestra cómo usar las credenciales de `.env.sesion` sin resolver
+las pruebas del proyecto. Antes de cada prueba abre la página de registro del demo (con su URL
+completa) y hace clic en el botón con el que StackBlitz inicia el proyecto. Las pruebas verifican:
 
 1. La navegación entre registro e inicio de sesión (`/login` ↔ `/register`), esperando a que el
    _router_ de la aplicación cambie la URL antes de verificarla.

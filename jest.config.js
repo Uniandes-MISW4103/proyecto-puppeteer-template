@@ -1,4 +1,4 @@
-/** Configuración de la aplicación bajo pruebas, leída del .env del repositorio (ver abp.cjs). */
+/** Configuración de la aplicación bajo pruebas, de .env y .env.sesion del repositorio (ver abp.cjs). */
 const abp = require("./abp.cjs");
 
 /** @type {import('jest').Config} */
@@ -14,7 +14,7 @@ module.exports = {
 
   /**
    * Variables globales para utilizar en los conjuntos de pruebas: `baseUrl` es la URL de la aplicación
-   * bajo pruebas y `abp`, sus variables del .env (por ejemplo, `abp.ABP_ADMIN_EMAIL`).
+   * bajo pruebas y `abp`, sus variables de .env y .env.sesion (por ejemplo, `abp.ABP_ADMIN_EMAIL`).
    */
   globals: {
     baseUrl: abp.ABP_URL,
